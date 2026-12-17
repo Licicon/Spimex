@@ -61,7 +61,7 @@ h1,h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;line-heig
 .flag{display:flex;width:36px;height:14px;flex-shrink:0}
 .flag i{flex:1}
 .flag i:nth-child(1){background:#1E8E4E}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#D2263A}
-.hero h1{font-size:clamp(38px,10vw,96px);overflow-wrap:anywhere;hyphens:auto;line-height:.95;max-width:15ch}
+.hero h1{font-size:clamp(38px,10vw,96px);overflow-wrap:break-word;line-height:.95;max-width:15ch}
 .hero p{margin:0;font-size:clamp(18px,1.6vw,22px);color:#D5DDF3;max-width:40ch}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
 .pillars{position:relative;z-index:2;background:rgba(8,18,51,.95);border-top:1px solid rgba(77,179,240,.35)}
@@ -255,6 +255,10 @@ dialog[open]{animation:up .35s ease}
 .flt.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}
 .work-grid{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .work[hidden]{display:none}
+.work-grid{grid-auto-flow:row dense}
+.work.feat{grid-column:span 2}
+.work.feat .work-btn .ph{aspect-ratio:auto;flex:1 1 auto;min-height:280px}
+.work.feat .ph img{position:absolute;inset:0}
 .work-btn{all:unset;box-sizing:border-box;display:flex;flex-direction:column;width:100%;height:100%;background:var(--navy);border-radius:3px;overflow:hidden;cursor:pointer}
 .work-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .work .ph{position:relative;display:block;overflow:hidden;aspect-ratio:4/3}
@@ -313,6 +317,31 @@ dialog[open]{animation:up .35s ease}
   .lb-stage{height:56vh}
   .lb-nav{width:42px;height:42px}
 }
+
+
+/* ===== v5: fotos ===== */
+.svc{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.svc-ph{display:block;aspect-ratio:16/9;overflow:hidden}
+.svc-ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .svc-ph img{transform:scale(1.05)}
+.svc-body{padding:24px 28px 28px}
+.field{padding-bottom:clamp(40px,5vw,70px)}
+.field-grid{display:grid;grid-template-columns:1.15fr 1.4fr 1.4fr 1fr;gap:16px;height:clamp(240px,30vw,400px)}
+.field-grid figure{margin:0;overflow:hidden;border-radius:3px}
+.field-grid img{width:100%;height:100%;object-fit:cover}
+.sup-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.sup-photos figure{margin:0}
+.sup-photos .ph-wrap{display:block;overflow:hidden;border-radius:3px;aspect-ratio:4/3}
+.sup-photos img{width:100%;height:100%;object-fit:cover}
+.sup-photos figcaption{margin-top:12px;color:var(--muted);font-size:15px}
+.comp-ph{margin:32px 0 0;overflow:hidden;border-radius:3px;max-width:520px}
+.comp-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+@media (max-width:980px){
+  .field-grid{grid-template-columns:1fr 1fr;height:auto}
+  .field-grid figure{aspect-ratio:4/3}
+  .sup-photos{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){.sup-photos{grid-template-columns:1fr}.work.feat{grid-column:auto}.work.feat .work-btn .ph{aspect-ratio:4/3;min-height:0}.work.feat .ph img{position:static}.hero h1{hyphens:auto}}
 
 /* Responsive */
 @media (max-width:980px){
@@ -411,30 +440,44 @@ dialog[open]{animation:up .35s ease}
     <blockquote class="rv d1">“Empresa 100% mexicana dedicada a ofrecer servicios y soluciones a las industrias, siendo un apoyo en cada proyecto y/o servicio.”</blockquote>
   </section>
 
+  <section class="field" aria-label="Nuestro equipo en campo">
+    <div class="wrap field-grid">
+      <figure class="rv-img"><img src="img/se-equipo.jpg" alt="Personal de SPIMEX en acceso a subestación eléctrica con área delimitada" loading="lazy"></figure>
+      <figure class="rv-img d1"><img src="img/flotilla.jpg" alt="Unidad y cuadrilla de SPIMEX en andenes de planta" loading="lazy"></figure>
+      <figure class="rv-img d2"><img src="img/chiller-equipo.jpg" alt="Técnicos de SPIMEX trabajando en tablero de chiller" loading="lazy"></figure>
+      <figure class="rv-img d3"><img src="img/termo-tablero.jpg" alt="Inspección termográfica de tablero eléctrico" loading="lazy"></figure>
+    </div>
+  </section>
+
   <section class="section" id="servicios">
     <div class="wrap">
       <p class="kicker rv">Servicios</p>
       <h2 class="rv d1">Todo lo que tu planta necesita mantener en operación</h2>
       <div class="svc-grid">
         <div class="svc rv">
-          <h3>Automatización y control</h3>
-          <ul><li>Servicios de automatización</li><li>Sistemas de inspección y descarte</li><li>Programación</li><li>Armado de tableros</li><li>Reparación de equipo electrónico</li></ul>
+          <span class="svc-ph"><img src="img/qr-linea.jpg" alt="Sensores instalados en línea de producción" loading="lazy"></span>
+          <div class="svc-body"><h3>Automatización y control</h3>
+          <ul><li>Servicios de automatización</li><li>Sistemas de inspección y descarte</li><li>Programación</li><li>Armado de tableros</li><li>Reparación de equipo electrónico</li></ul></div>
         </div>
         <div class="svc rv d1">
-          <h3>Eléctrico</h3>
-          <ul><li>Mantenimiento a subestaciones eléctricas</li><li>Instalaciones eléctricas de maquinaria</li><li>Instalación de alumbrado en general</li><li>Acoplamiento y medición de tierras físicas</li></ul>
+          <span class="svc-ph"><img src="img/se-cuchillas.jpg" alt="Celda de media tensión en subestación" loading="lazy"></span>
+          <div class="svc-body"><h3>Eléctrico</h3>
+          <ul><li>Mantenimiento a subestaciones eléctricas</li><li>Instalaciones eléctricas de maquinaria</li><li>Instalación de alumbrado en general</li><li>Acoplamiento y medición de tierras físicas</li></ul></div>
         </div>
         <div class="svc rv d2">
-          <h3>Mecánico</h3>
-          <ul><li>Motores, reductores, bombas, motobombas y sopladores</li><li>Compresores</li><li>Generadores de vapor (calderas)</li><li>Mantenimiento e instalación de quemadores</li><li>Chillers</li></ul>
+          <span class="svc-ph"><img src="img/t03-1.jpg" alt="Compresor industrial en mantenimiento" loading="lazy"></span>
+          <div class="svc-body"><h3>Mecánico</h3>
+          <ul><li>Motores, reductores, bombas, motobombas y sopladores</li><li>Compresores</li><li>Generadores de vapor (calderas)</li><li>Mantenimiento e instalación de quemadores</li><li>Chillers</li></ul></div>
         </div>
         <div class="svc rv">
-          <h3>Climatización</h3>
-          <ul><li>Aire acondicionado tipo paquete</li><li>Minisplits</li><li>Manejadoras de aire</li></ul>
+          <span class="svc-ph"><img src="img/t12-1.jpg" alt="Mantenimiento a minisplit" loading="lazy"></span>
+          <div class="svc-body"><h3>Climatización</h3>
+          <ul><li>Aire acondicionado tipo paquete</li><li>Minisplits</li><li>Manejadoras de aire</li></ul></div>
         </div>
         <div class="svc rv d1">
-          <h3>Estructuras y obra civil</h3>
-          <ul><li>Diseño y montaje de tuberías de acero y otros materiales</li><li>Fabricación y montaje de estructuras metálicas</li><li>Diseño, fabricación y montaje de herrería</li><li>Demoliciones y construcción</li><li>Mantenimiento general a oficinas</li><li>Pintura, aluminio y carpintería</li></ul>
+          <span class="svc-ph"><img src="img/t11-3.jpg" alt="Cuadrilla en obra civil dentro de planta" loading="lazy"></span>
+          <div class="svc-body"><h3>Estructuras y obra civil</h3>
+          <ul><li>Diseño y montaje de tuberías de acero y otros materiales</li><li>Fabricación y montaje de estructuras metálicas</li><li>Diseño, fabricación y montaje de herrería</li><li>Demoliciones y construcción</li><li>Mantenimiento general a oficinas</li><li>Pintura, aluminio y carpintería</li></ul></div>
         </div>
       </div>
     </div>
@@ -446,74 +489,98 @@ dialog[open]{animation:up .35s ease}
       <h2 class="rv d1">Así trabajamos en planta</h2>
       <div class="filters rv d2" role="group" aria-label="Filtrar trabajos"><button type="button" class="flt on" data-f="all" aria-pressed="true">Todos</button><button type="button" class="flt" data-f="auto" aria-pressed="false">Automatización</button><button type="button" class="flt" data-f="elec" aria-pressed="false">Eléctrico</button><button type="button" class="flt" data-f="mec" aria-pressed="false">Mecánico</button><button type="button" class="flt" data-f="obra" aria-pressed="false">Obra civil y montaje</button><button type="button" class="flt" data-f="clima" aria-pressed="false">Climatización</button></div>
       <ul class="work-grid">
-        <li class="work rv" data-cat="auto">
+        <li class="work feat rv" data-cat="auto">
           <button type="button" class="work-btn" data-work="0" aria-label="Ver fotos: Inspección con cámara QR y descarte neumático">
-            <span class="ph"><img src="img/t01-1.jpg" alt="" loading="lazy"><span class="count">3 fotos</span></span>
+            <span class="ph"><img src="img/qr-sensores.jpg" alt="" loading="lazy"><span class="count">6 fotos</span></span>
             <span class="work-body"><span class="tag">Automatización y control</span><span class="wt">Inspección con cámara QR y descarte neumático</span><span class="wd">Sistema de inspección mediante cámara QR y sensores de alto contraste, con descarte automático por pateador neumático.</span></span>
           </button>
         </li>
+        <li class="work feat rv d1" data-cat="elec">
+          <button type="button" class="work-btn" data-work="1" aria-label="Ver fotos: Mantenimiento a subestación de 750 kVA">
+            <span class="ph"><img src="img/se-750.jpg" alt="" loading="lazy"><span class="count">7 fotos</span></span>
+            <span class="work-body"><span class="tag">Eléctrico</span><span class="wt">Mantenimiento a subestación de 750 kVA</span><span class="wd">Mantenimiento a subestación eléctrica de 750 kVA.</span></span>
+          </button>
+        </li>
+        <li class="work rv d2" data-cat="elec">
+          <button type="button" class="work-btn" data-work="2" aria-label="Ver fotos: Termografía en subestación y tableros">
+            <span class="ph"><img src="img/termo-mt.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
+            <span class="work-body"><span class="tag">Eléctrico</span><span class="wt">Termografía en subestación y tableros</span><span class="wd">Inspección termográfica a celdas de media tensión y tableros de distribución para detectar puntos calientes.</span></span>
+          </button>
+        </li>
+        <li class="work rv" data-cat="mec">
+          <button type="button" class="work-btn" data-work="3" aria-label="Ver fotos: Mantenimiento a chiller industrial">
+            <span class="ph"><img src="img/chiller-equipo.jpg" alt="" loading="lazy"><span class="count">3 fotos</span></span>
+            <span class="work-body"><span class="tag">Mecánico</span><span class="wt">Mantenimiento a chiller industrial</span><span class="wd">Revisión del tablero de control y del circuito de refrigeración, con área delimitada y señalizada.</span></span>
+          </button>
+        </li>
         <li class="work rv d1" data-cat="obra">
-          <button type="button" class="work-btn" data-work="1" aria-label="Ver fotos: Recuperación y montaje de línea de producción">
+          <button type="button" class="work-btn" data-work="4" aria-label="Ver fotos: Recuperación y montaje de línea de producción">
             <span class="ph"><img src="img/t02-1.jpg" alt="" loading="lazy"><span class="count">4 fotos</span></span>
             <span class="work-body"><span class="tag">Montaje industrial</span><span class="wt">Recuperación y montaje de línea de producción</span><span class="wd">Recuperación, habilitación y montaje de una línea de producción completa.</span></span>
           </button>
         </li>
         <li class="work rv d2" data-cat="mec">
-          <button type="button" class="work-btn" data-work="2" aria-label="Ver fotos: Mantenimiento 8,000 horas a compresor Ingersoll">
+          <button type="button" class="work-btn" data-work="5" aria-label="Ver fotos: Mantenimiento 8,000 horas a compresor Ingersoll">
             <span class="ph"><img src="img/t03-1.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
             <span class="work-body"><span class="tag">Mecánico</span><span class="wt">Mantenimiento 8,000 horas a compresor Ingersoll</span><span class="wd">Servicio de mantenimiento mayor de 8,000 horas a compresor Ingersoll Rand.</span></span>
           </button>
         </li>
         <li class="work rv" data-cat="mec">
-          <button type="button" class="work-btn" data-work="3" aria-label="Ver fotos: Mantenimiento 8,000 horas a compresor Atlas Copco">
+          <button type="button" class="work-btn" data-work="6" aria-label="Ver fotos: Mantenimiento 8,000 horas a compresor Atlas Copco">
             <span class="ph"><img src="img/t04-1.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
             <span class="work-body"><span class="tag">Mecánico</span><span class="wt">Mantenimiento 8,000 horas a compresor Atlas Copco</span><span class="wd">Servicio de mantenimiento mayor de 8,000 horas a compresor Atlas Copco.</span></span>
           </button>
         </li>
-        <li class="work rv d1" data-cat="mec">
-          <button type="button" class="work-btn" data-work="4" aria-label="Ver fotos: Armado de quemador de caldera">
-            <span class="ph"><img src="img/t05-1.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
-            <span class="work-body"><span class="tag">Mecánico</span><span class="wt">Armado de quemador de caldera</span><span class="wd">Armado y ajuste de quemador para generador de vapor.</span></span>
-          </button>
-        </li>
-        <li class="work rv d2" data-cat="elec">
-          <button type="button" class="work-btn" data-work="5" aria-label="Ver fotos: Bobinado de motor vibrador">
-            <span class="ph"><img src="img/t06-1.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
-            <span class="work-body"><span class="tag">Eléctrico</span><span class="wt">Bobinado de motor vibrador</span><span class="wd">Rebobinado y mantenimiento completo a motor vibrador.</span></span>
-          </button>
-        </li>
-        <li class="work rv" data-cat="mec">
-          <button type="button" class="work-btn" data-work="6" aria-label="Ver fotos: Reparación de bomba Flowserve">
-            <span class="ph"><img src="img/t07-1.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
-            <span class="work-body"><span class="tag">Mecánico</span><span class="wt">Reparación de bomba Flowserve</span><span class="wd">Diagnóstico y reparación de bomba centrífuga Flowserve.</span></span>
-          </button>
-        </li>
-        <li class="work rv d1" data-cat="obra">
-          <button type="button" class="work-btn" data-work="7" aria-label="Ver fotos: Mantenimiento a portón industrial">
-            <span class="ph"><img src="img/t08-1.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
-            <span class="work-body"><span class="tag">Herrería</span><span class="wt">Mantenimiento a portón industrial</span><span class="wd">Mantenimiento a portón industrial con cambio de tejuelos y bideles.</span></span>
-          </button>
-        </li>
-        <li class="work rv d2" data-cat="auto">
-          <button type="button" class="work-btn" data-work="8" aria-label="Ver fotos: Instalación de sensores fotoeléctricos">
+        <li class="work rv d1" data-cat="auto">
+          <button type="button" class="work-btn" data-work="7" aria-label="Ver fotos: Instalación de sensores fotoeléctricos">
             <span class="ph"><img src="img/t09-1.jpg" alt="" loading="lazy"><span class="count">3 fotos</span></span>
             <span class="work-body"><span class="tag">Automatización y control</span><span class="wt">Instalación de sensores fotoeléctricos</span><span class="wd">Instalación de sensores fotoeléctricos en línea de transporte y su gabinete de control.</span></span>
           </button>
         </li>
-        <li class="work rv" data-cat="elec">
-          <button type="button" class="work-btn" data-work="9" aria-label="Ver fotos: Mantenimiento a subestación de 750 kVA">
-            <span class="ph"><img src="img/t10-1.jpg" alt="" loading="lazy"><span class="count">3 fotos</span></span>
-            <span class="work-body"><span class="tag">Eléctrico</span><span class="wt">Mantenimiento a subestación de 750 kVA</span><span class="wd">Mantenimiento a subestación eléctrica de 750 kVA.</span></span>
+        <li class="work rv d2" data-cat="mec">
+          <button type="button" class="work-btn" data-work="8" aria-label="Ver fotos: Armado de quemador de caldera">
+            <span class="ph"><img src="img/t05-1.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
+            <span class="work-body"><span class="tag">Mecánico</span><span class="wt">Armado de quemador de caldera</span><span class="wd">Armado y ajuste de quemador para generador de vapor.</span></span>
           </button>
         </li>
-        <li class="work rv d1" data-cat="obra">
-          <button type="button" class="work-btn" data-work="10" aria-label="Ver fotos: Demolición y reparación de rampa">
+        <li class="work rv" data-cat="elec">
+          <button type="button" class="work-btn" data-work="9" aria-label="Ver fotos: Bobinado de motor vibrador">
+            <span class="ph"><img src="img/t06-1.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
+            <span class="work-body"><span class="tag">Eléctrico</span><span class="wt">Bobinado de motor vibrador</span><span class="wd">Rebobinado y mantenimiento completo a motor vibrador.</span></span>
+          </button>
+        </li>
+        <li class="work rv d1" data-cat="mec">
+          <button type="button" class="work-btn" data-work="10" aria-label="Ver fotos: Reparación de bomba Flowserve">
+            <span class="ph"><img src="img/t07-1.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
+            <span class="work-body"><span class="tag">Mecánico</span><span class="wt">Reparación de bomba Flowserve</span><span class="wd">Diagnóstico y reparación de bomba centrífuga Flowserve.</span></span>
+          </button>
+        </li>
+        <li class="work rv d2" data-cat="obra">
+          <button type="button" class="work-btn" data-work="11" aria-label="Ver fotos: Demolición y reparación de rampa">
             <span class="ph"><img src="img/t11-1.jpg" alt="" loading="lazy"><span class="count">4 fotos</span></span>
             <span class="work-body"><span class="tag">Obra civil</span><span class="wt">Demolición y reparación de rampa</span><span class="wd">Obra civil dentro de planta en operación: demolición y reparación de rampa de carga con área aislada y señalizada.</span></span>
           </button>
         </li>
-        <li class="work rv d2" data-cat="clima">
-          <button type="button" class="work-btn" data-work="11" aria-label="Ver fotos: Mantenimiento preventivo a minisplits">
+        <li class="work rv" data-cat="obra">
+          <button type="button" class="work-btn" data-work="12" aria-label="Ver fotos: Pintura y adecuación de cuarto eléctrico">
+            <span class="ph"><img src="img/pintura.jpg" alt="" loading="lazy"><span class="count">1 foto</span></span>
+            <span class="work-body"><span class="tag">Obra civil</span><span class="wt">Pintura y adecuación de cuarto eléctrico</span><span class="wd">Pintura y adecuaciones con protección de mobiliario y tableros durante los trabajos.</span></span>
+          </button>
+        </li>
+        <li class="work rv d1" data-cat="obra">
+          <button type="button" class="work-btn" data-work="13" aria-label="Ver fotos: Mantenimiento a portón industrial">
+            <span class="ph"><img src="img/t08-1.jpg" alt="" loading="lazy"><span class="count">2 fotos</span></span>
+            <span class="work-body"><span class="tag">Herrería</span><span class="wt">Mantenimiento a portón industrial</span><span class="wd">Mantenimiento a portón industrial con cambio de tejuelos y bideles.</span></span>
+          </button>
+        </li>
+        <li class="work rv d2" data-cat="obra">
+          <button type="button" class="work-btn" data-work="14" aria-label="Ver fotos: Desmontaje y traslado de equipo">
+            <span class="ph"><img src="img/traslado.jpg" alt="" loading="lazy"><span class="count">1 foto</span></span>
+            <span class="work-body"><span class="tag">Montaje industrial</span><span class="wt">Desmontaje y traslado de equipo</span><span class="wd">Retiro, embalaje y traslado de equipo con unidades y personal de SPIMEX.</span></span>
+          </button>
+        </li>
+        <li class="work rv" data-cat="clima">
+          <button type="button" class="work-btn" data-work="15" aria-label="Ver fotos: Mantenimiento preventivo a minisplits">
             <span class="ph"><img src="img/t12-1.jpg" alt="" loading="lazy"><span class="count">4 fotos</span></span>
             <span class="work-body"><span class="tag">Climatización</span><span class="wt">Mantenimiento preventivo a minisplits</span><span class="wd">Mantenimiento preventivo general a equipos minisplit, unidades interiores y condensadoras.</span></span>
           </button>
@@ -524,7 +591,7 @@ dialog[open]{animation:up .35s ease}
 
   <section class="section projects" id="proyectos">
     <div class="wrap">
-      <img class="rv-img" src="img/andamio.jpg" alt="Técnico de SPIMEX trabajando sobre andamio" loading="lazy">
+      <img class="rv-img" src="img/chiller-tablero.jpg" alt="Técnico de SPIMEX trabajando en tablero de control" loading="lazy">
       <div>
         <p class="kicker rv">Proyectos de ingeniería</p>
         <h2 class="rv d1">Ingenieros y técnicos 100% calificados</h2>
@@ -553,6 +620,11 @@ dialog[open]{animation:up .35s ease}
           <div class="sup"><h3>Potencia y distribución</h3><p>contactores, interruptores termomagnéticos, arrancadores, tableros de alumbrado y distribución, plantas generadoras 127, 220 y 440 V</p></div>
           <div class="sup"><h3>Motores y transmisión</h3><p>motores CD y CA, motores a pasos, motorreductores, motobombas, rodamientos, cadenas, bandas, carbones, sellos y empaques</p></div>
           <div class="sup"><h3>Canalización y cableado</h3><p>tubería conduit y flexible, ductos cuadrados, charola tipo escalera, cableado en general, botonería</p></div>
+      </div>
+      <div class="sup-photos">
+        <figure class="rv"><span class="ph-wrap"><img class="rv-img" src="img/qr-hmi.jpg" alt="Pantalla HMI Delta en gabinete de sistema de inspección" loading="lazy"></span><figcaption>HMI integrada en sistema de inspección</figcaption></figure>
+        <figure class="rv d1"><span class="ph-wrap"><img class="rv-img" src="img/qr-linea.jpg" alt="Sensores fotoeléctricos instalados en línea de transporte" loading="lazy"></span><figcaption>Sensores instalados en línea de transporte</figcaption></figure>
+        <figure class="rv d2"><span class="ph-wrap"><img class="rv-img" src="img/refrig.jpg" alt="Técnico de SPIMEX revisando equipo de refrigeración" loading="lazy"></span><figcaption>Refacciones para refrigeración y climatización</figcaption></figure>
       </div>
     </div>
   </section>
@@ -587,7 +659,7 @@ dialog[open]{animation:up .35s ease}
         <ul class="tasks rv">
           <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DB3F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Mantenimiento y adecuaciones de instalaciones</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DB3F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Demoliciones</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DB3F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Construcción</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DB3F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Pintura</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DB3F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Diseño de interiores y exteriores</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DB3F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Instalaciones eléctricas</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DB3F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Instalaciones neumáticas</li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DB3F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Montaje y desmontaje de maquinaria</li>
         </ul>
-        <img class="rv-img" src="img/cuadrilla.jpg" alt="Cuadrilla de SPIMEX en trabajos de demolición y adecuación" loading="lazy">
+        <img class="rv-img" src="img/pintura.jpg" alt="Cuadrilla de SPIMEX en trabajos de pintura y adecuación" loading="lazy">
       </div>
     </div>
   </section>
@@ -598,6 +670,7 @@ dialog[open]{animation:up .35s ease}
         <p class="kicker rv">Cumplimiento</p>
         <h2 class="rv d1">Contrátanos sin riesgos legales</h2>
         <p class="lead rv d2">Operamos como empresa de servicios especializados conforme a la Ley Federal del Trabajo. Entregamos la documentación que tu área de compras y seguridad necesita.</p>
+        <figure class="comp-ph rv-img d2"><img src="img/se-tierras.jpg" alt="Técnico de SPIMEX con equipo de protección colocando tierras en subestación de 23 kV" loading="lazy"></figure>
       </div>
       <div class="rv d1">
         <div class="repse">
@@ -673,7 +746,7 @@ dialog[open]{animation:up .35s ease}
   </div>
   <div class="lb-thumbs" id="lbThumbs"></div>
 </dialog>
-<script id="worksData" type="application/json">[{"t": "Inspección con cámara QR y descarte neumático", "d": "Sistema de inspección mediante cámara QR y sensores de alto contraste, con descarte automático por pateador neumático.", "imgs": ["img/t01-1.jpg", "img/t01-2.jpg", "img/t01-3.jpg"]}, {"t": "Recuperación y montaje de línea de producción", "d": "Recuperación, habilitación y montaje de una línea de producción completa.", "imgs": ["img/t02-1.jpg", "img/t02-2.jpg", "img/t02-3.jpg", "img/t02-4.jpg"]}, {"t": "Mantenimiento 8,000 horas a compresor Ingersoll", "d": "Servicio de mantenimiento mayor de 8,000 horas a compresor Ingersoll Rand.", "imgs": ["img/t03-1.jpg", "img/t03-2.jpg"]}, {"t": "Mantenimiento 8,000 horas a compresor Atlas Copco", "d": "Servicio de mantenimiento mayor de 8,000 horas a compresor Atlas Copco.", "imgs": ["img/t04-1.jpg", "img/t04-2.jpg"]}, {"t": "Armado de quemador de caldera", "d": "Armado y ajuste de quemador para generador de vapor.", "imgs": ["img/t05-1.jpg", "img/t05-2.jpg"]}, {"t": "Bobinado de motor vibrador", "d": "Rebobinado y mantenimiento completo a motor vibrador.", "imgs": ["img/t06-1.jpg", "img/t06-2.jpg"]}, {"t": "Reparación de bomba Flowserve", "d": "Diagnóstico y reparación de bomba centrífuga Flowserve.", "imgs": ["img/t07-1.jpg", "img/t07-2.jpg"]}, {"t": "Mantenimiento a portón industrial", "d": "Mantenimiento a portón industrial con cambio de tejuelos y bideles.", "imgs": ["img/t08-1.jpg", "img/t08-2.jpg"]}, {"t": "Instalación de sensores fotoeléctricos", "d": "Instalación de sensores fotoeléctricos en línea de transporte y su gabinete de control.", "imgs": ["img/t09-1.jpg", "img/t09-2.jpg", "img/t09-3.jpg"]}, {"t": "Mantenimiento a subestación de 750 kVA", "d": "Mantenimiento a subestación eléctrica de 750 kVA.", "imgs": ["img/t10-1.jpg", "img/t10-2.jpg", "img/t10-3.jpg"]}, {"t": "Demolición y reparación de rampa", "d": "Obra civil dentro de planta en operación: demolición y reparación de rampa de carga con área aislada y señalizada.", "imgs": ["img/t11-1.jpg", "img/t11-2.jpg", "img/t11-3.jpg", "img/t11-4.jpg"]}, {"t": "Mantenimiento preventivo a minisplits", "d": "Mantenimiento preventivo general a equipos minisplit, unidades interiores y condensadoras.", "imgs": ["img/t12-1.jpg", "img/t12-2.jpg", "img/t12-3.jpg", "img/t12-4.jpg"]}]</script>
+<script id="worksData" type="application/json">[{"t": "Inspección con cámara QR y descarte neumático", "d": "Sistema de inspección mediante cámara QR y sensores de alto contraste, con descarte automático por pateador neumático.", "imgs": ["img/qr-sensores.jpg", "img/qr-hmi.jpg", "img/qr-linea.jpg", "img/t01-1.jpg", "img/t01-2.jpg", "img/t01-3.jpg"]}, {"t": "Mantenimiento a subestación de 750 kVA", "d": "Mantenimiento a subestación eléctrica de 750 kVA.", "imgs": ["img/se-750.jpg", "img/se-cuchillas.jpg", "img/se-tierras.jpg", "img/se-exterior.jpg", "img/t10-1.jpg", "img/t10-2.jpg", "img/t10-3.jpg"]}, {"t": "Termografía en subestación y tableros", "d": "Inspección termográfica a celdas de media tensión y tableros de distribución para detectar puntos calientes.", "imgs": ["img/termo-mt.jpg", "img/termo-tablero.jpg"]}, {"t": "Mantenimiento a chiller industrial", "d": "Revisión del tablero de control y del circuito de refrigeración, con área delimitada y señalizada.", "imgs": ["img/chiller-equipo.jpg", "img/chiller-tablero.jpg", "img/refrig.jpg"]}, {"t": "Recuperación y montaje de línea de producción", "d": "Recuperación, habilitación y montaje de una línea de producción completa.", "imgs": ["img/t02-1.jpg", "img/t02-2.jpg", "img/t02-3.jpg", "img/t02-4.jpg"]}, {"t": "Mantenimiento 8,000 horas a compresor Ingersoll", "d": "Servicio de mantenimiento mayor de 8,000 horas a compresor Ingersoll Rand.", "imgs": ["img/t03-1.jpg", "img/t03-2.jpg"]}, {"t": "Mantenimiento 8,000 horas a compresor Atlas Copco", "d": "Servicio de mantenimiento mayor de 8,000 horas a compresor Atlas Copco.", "imgs": ["img/t04-1.jpg", "img/t04-2.jpg"]}, {"t": "Instalación de sensores fotoeléctricos", "d": "Instalación de sensores fotoeléctricos en línea de transporte y su gabinete de control.", "imgs": ["img/t09-1.jpg", "img/t09-2.jpg", "img/t09-3.jpg"]}, {"t": "Armado de quemador de caldera", "d": "Armado y ajuste de quemador para generador de vapor.", "imgs": ["img/t05-1.jpg", "img/t05-2.jpg"]}, {"t": "Bobinado de motor vibrador", "d": "Rebobinado y mantenimiento completo a motor vibrador.", "imgs": ["img/t06-1.jpg", "img/t06-2.jpg"]}, {"t": "Reparación de bomba Flowserve", "d": "Diagnóstico y reparación de bomba centrífuga Flowserve.", "imgs": ["img/t07-1.jpg", "img/t07-2.jpg"]}, {"t": "Demolición y reparación de rampa", "d": "Obra civil dentro de planta en operación: demolición y reparación de rampa de carga con área aislada y señalizada.", "imgs": ["img/t11-1.jpg", "img/t11-2.jpg", "img/t11-3.jpg", "img/t11-4.jpg"]}, {"t": "Pintura y adecuación de cuarto eléctrico", "d": "Pintura y adecuaciones con protección de mobiliario y tableros durante los trabajos.", "imgs": ["img/pintura.jpg"]}, {"t": "Mantenimiento a portón industrial", "d": "Mantenimiento a portón industrial con cambio de tejuelos y bideles.", "imgs": ["img/t08-1.jpg", "img/t08-2.jpg"]}, {"t": "Desmontaje y traslado de equipo", "d": "Retiro, embalaje y traslado de equipo con unidades y personal de SPIMEX.", "imgs": ["img/traslado.jpg"]}, {"t": "Mantenimiento preventivo a minisplits", "d": "Mantenimiento preventivo general a equipos minisplit, unidades interiores y condensadoras.", "imgs": ["img/t12-1.jpg", "img/t12-2.jpg", "img/t12-3.jpg", "img/t12-4.jpg"]}]</script>
 
 <footer class="footer">
   <div class="wrap">
